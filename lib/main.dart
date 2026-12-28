@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'screens/home_screen.dart';
+import 'screens/alerts_screen.dart';
+import 'screens/assistant_screen.dart';
+import 'screens/history_screen.dart';
+import 'screens/profile_screen.dart';
+
 void main() {
   runApp(const SmartBRApp());
 }
@@ -16,37 +22,36 @@ class SmartBRApp extends StatelessWidget {
         colorSchemeSeed: const Color(0xFF9B477A),
         useMaterial3: true,
       ),
-      home: const HomePage(),
+      home: const MainNavigation(),
     );
   }
 }
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class MainNavigation extends StatefulWidget {
+  const MainNavigation({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<MainNavigation> createState() => _MainNavigationState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _MainNavigationState extends State<MainNavigation> {
   int page = 0;
 
   final pages = const [
-    Center(child: Text('الرئيسية - Smart BR')),
-    Center(child: Text('التنبيهات')),
-    Center(child: Text('المساعد الذكي')),
-    Center(child: Text('السجل')),
-    Center(child: Text('ملفي الشخصي')),
+    HomeScreen(),
+    AlertsScreen(),
+    AssistantScreen(),
+    HistoryScreen(),
+    ProfileScreen(),
   ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Smart-BR'),
-        centerTitle: true,
+      body: IndexedStack(
+        index: page,
+        children: pages,
       ),
-      body: pages[page],
       bottomNavigationBar: NavigationBar(
         selectedIndex: page,
         onDestinationSelected: (value) {
@@ -54,15 +59,18 @@ class _HomePageState extends State<HomePage> {
         },
         destinations: const [
           NavigationDestination(
-            icon: Icon(Icons.home),
+            icon: Icon(Icons.home_outlined),
+            selectedIcon: Icon(Icons.home),
             label: 'الرئيسية',
           ),
           NavigationDestination(
-            icon: Icon(Icons.notifications),
+            icon: Icon(Icons.notifications_outlined),
+            selectedIcon: Icon(Icons.notifications),
             label: 'التنبيهات',
           ),
           NavigationDestination(
-            icon: Icon(Icons.smart_toy),
+            icon: Icon(Icons.smart_toy_outlined),
+            selectedIcon: Icon(Icons.smart_toy),
             label: 'المساعد',
           ),
           NavigationDestination(
@@ -70,7 +78,8 @@ class _HomePageState extends State<HomePage> {
             label: 'السجل',
           ),
           NavigationDestination(
-            icon: Icon(Icons.person),
+            icon: Icon(Icons.person_outline),
+            selectedIcon: Icon(Icons.person),
             label: 'ملفي',
           ),
         ],
@@ -78,3 +87,4 @@ class _HomePageState extends State<HomePage> {
     );
   }
 }
+          
